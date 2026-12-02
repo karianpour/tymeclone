@@ -357,7 +357,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let alert = NSAlert()
         alert.messageText = "Task"
         alert.informativeText = "Choose a recent task, edit the full name, or enter a project and task below."
-        alert.addButton(withTitle: "Set")
+        alert.addButton(withTitle: isRecording ? "Set" : "Set and Start")
         alert.addButton(withTitle: "Cancel")
         alert.alertStyle = .informational
 
@@ -384,7 +384,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setTaskItem.title = "Set task (\(currentTaskName))"
         taskHistoricalTotal = totalDuration(forTask: currentTaskName)
         taskTotalItem.title = "Task Total: \(formatDuration(taskHistoricalTotal))"
-        if switchingWhileRecording { startRecording(at: switchedAt) }
+        if !isRecording { startRecording(at: switchedAt) }
         updateTimerDisplay()
     }
 
@@ -563,9 +563,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         let alert = NSAlert()
         alert.messageText = "Inactivity detected"
-        alert.informativeText = "This Mac has not been used since \(formatClock(lastActive)) (\(formatDuration(idleSeconds)) idle). Keep counting the idle time, or split here and start a new segment now?"
+        alert.informativeText = "Your last activity was at \(formatClock(lastActive)). Choose Resume Now to end the previous segment at that time and start recording the same task from now."
         alert.addButton(withTitle: "Keep Running")
-        alert.addButton(withTitle: "Split Here")
+        alert.addButton(withTitle: "Resume Now")
         alert.addButton(withTitle: "Stop")
         alert.alertStyle = .warning
 

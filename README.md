@@ -7,13 +7,13 @@ A tiny macOS menu bar timer that reproduces the one feature from [Tyme 2](https:
 - Menu bar timer with Start/Stop recording, tagged with a free-text task name
 - Visible recent-task list rebuilt from the last five distinct tasks in `segments.csv` on every startup
 - Synchronized full-name input and editable Project/Task fields, with five recent projects and ten recent tasks per project
-- Change tasks while recording to save the previous segment and continue under the new task
+- When the timer is stopped, choose **Set and Start** to start recording the selected task. While recording, choosing a different task saves the previous segment and starts the next at the same time. Confirming the current task keeps its segment running.
 - Optional `Project: Task` naming for project totals without changing the CSV format
 - A red dot (● recording) or black square (■ idle) status icon, plus a jitter-free monospaced elapsed time
 - Idle detection via macOS' native `HIDIdleTime` (the same signal used for screensaver/display sleep) — no accessibility permissions required
 - When the configured idle threshold is exceeded, a popup offers three choices:
   - **Keep Running** — count the idle time as work
-  - **Split Here** — end the current segment at the last-active timestamp and start a new one now, keeping the same task
+  - **Resume Now** — end the current segment at the last activity and start a new one for the same task when you click, excluding the idle time
   - **Stop** — end the current segment at the last-active timestamp and stop recording
 - Automatically saves and stops an active recording when the Mac locks, sleeps (including lid closure that causes sleep), or switches away from your user session. On return, **Start Recording** starts a fresh segment for the same task; **Keep Stopped** dismisses the dialog. If recording was already stopped, no dialog appears. Overlapping lock/sleep events produce a single prompt, after waking and unlocking.
 - Configurable idle threshold (1/3/5/10/15 min)
