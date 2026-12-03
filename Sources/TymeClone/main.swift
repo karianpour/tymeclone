@@ -100,7 +100,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         taskHistoricalTotal = totalDuration(forTask: currentTaskName)
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        statusItem.button?.attributedTitle = statusBarTitle(icon: idleIcon, text: "00:00:00")
+        updateTimerDisplay()
 
         let menu = NSMenu()
 
@@ -528,7 +528,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateTimerDisplay() {
         guard isRecording, let start = sessionStart else {
-            statusItem.button?.attributedTitle = statusBarTitle(icon: idleIcon, text: formatDuration(0, includeSeconds: showSeconds))
+            statusItem.button?.attributedTitle = statusBarTitle(icon: idleIcon, text: "Stopped")
             return
         }
 

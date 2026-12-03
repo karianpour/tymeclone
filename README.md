@@ -9,7 +9,7 @@ A tiny macOS menu bar timer that reproduces the one feature from [Tyme 2](https:
 - Synchronized full-name input and editable Project/Task fields, with five recent projects and ten recent tasks per project
 - When the timer is stopped, choose **Set and Start** to start recording the selected task. While recording, choosing a different task saves the previous segment and starts the next at the same time. Confirming the current task keeps its segment running.
 - Optional `Project: Task` naming for project totals without changing the CSV format
-- A red dot (● recording) or black square (■ idle) status icon, plus a jitter-free monospaced elapsed time
+- The menu bar shows **■ Stopped** when idle and a red dot with monospaced elapsed time while recording
 - Idle detection via macOS' native `HIDIdleTime` (the same signal used for screensaver/display sleep) — no accessibility permissions required
 - When the configured idle threshold is exceeded, a popup offers three choices:
   - **Keep Running** — count the idle time as work
@@ -44,7 +44,7 @@ swift build -c release
 ./.build/release/TymeClone
 ```
 
-The app runs as a menu bar accessory (no Dock icon). Look for the status icon (● or ■) — if your menu bar is full, hold **Cmd** and drag icons around to reveal it.
+The app runs as a menu bar accessory (no Dock icon). Look for **Stopped** or the red dot and timer — if your menu bar is full, hold **Cmd** and drag icons around to reveal it.
 
 ### Launching by double-click
 
@@ -66,7 +66,7 @@ Since it's built locally (not downloaded), macOS won't set a quarantine flag, so
 
 ## Usage
 
-Click the status icon in the menu bar:
+Click **Stopped** or the running timer in the menu bar:
 
 - **Start/Stop Recording** — toggles the timer for the current task
 - **Set task (…)** — edit the full task name, choose a row from the visible five-task recent list, or use the editable **Project** and **Task** fields below it. Project offers the last five distinct projects; Task offers the last ten distinct tasks for the entered project. All fields stay synchronized, and changing projects preserves the typed task while updating suggestions. Selection fills the fields; **Set** confirms and **Cancel** changes nothing. A project requires a task, and project names cannot contain the separating colon. Leave Project blank for a standalone task; an entirely empty name falls back to "Unnamed task". While recording, setting a different task saves the old segment and starts the new one at the same timestamp. If saving fails, the original timer keeps running and an error is shown
